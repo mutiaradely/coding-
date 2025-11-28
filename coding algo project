@@ -1,0 +1,80 @@
+# ======================================================
+# PROGRAM SIMULASI GLBB (GERAK LURUS BERUBAH BERATURAN)
+# Menggunakan: Looping, If, List, Plotting, Fungsi
+# ======================================================
+
+import matplotlib.pyplot as plt
+
+# ---- 1. FUNGSI PERHITUNGAN POSISI DAN KECEPATAN ----
+def posisi(v0, a, t):
+    return v0 * t + 0.5 * a * (t ** 2)
+
+def kecepatan(v0, a, t):
+    return v0 + a * t
+
+
+# ---- 2. INPUT USER ----
+print("=== SIMULASI GLBB ===")
+v0 = float(input("Masukkan kecepatan awal (m/s): "))
+a = float(input("Masukkan percepatan (m/s^2): "))
+t_total = float(input("Masukkan waktu simulasi total (detik): "))
+
+# Validasi Input
+if t_total <= 0:
+    print("Waktu harus lebih besar dari 0!")
+    exit()
+
+# ---- 3. LIST UNTUK DATA ----
+waktu = []
+posisi_list = []
+kecepatan_list = []
+
+# ---- 4. LOOPING PERHITUNGAN ----
+t = 0
+dt = 0.1
+
+while t <= t_total:
+    x = posisi(v0, a, t)
+    v = kecepatan(v0, a, t)
+
+    waktu.append(t)
+    posisi_list.append(x)
+    kecepatan_list.append(v)
+
+    # If Condition: berhenti jika posisi negatif
+    if x < 0:
+        break
+
+    t += dt
+
+# ---- 5. OUTPUT KE TERMINAL ----
+print("\n=== HASIL SIMULASI ===")
+print(f"Posisi akhir: {posisi_list[-1]:.2f} meter")
+print(f"Kecepatan akhir: {kecepatan_list[-1]:.2f} m/s")
+
+print("\nData (t, posisi, kecepatan):")
+for i in range(0, len(waktu), int(1/dt)):
+    print(f"t={waktu[i]:.1f}s | x={posisi_list[i]:.2f} m | v={kecepatan_list[i]:.2f} m/s")
+
+
+# ---- 6. PLOT GRAFIK ----
+plt.figure(figsize=(10,5))
+
+# Grafik posisi
+plt.subplot(1, 2, 1)
+plt.plot(waktu, posisi_list)
+plt.title("Posisi vs Waktu")
+plt.xlabel("Waktu (s)")
+plt.ylabel("Posisi (m)")
+plt.grid(True)
+
+# Grafik Kecepatan
+plt.subplot(1, 2, 2)
+plt.plot(waktu, kecepatan_list)
+plt.title("Kecepatan vs Waktu")
+plt.xlabel("Waktu (s)")
+plt.ylabel("Kecepatan (m/s)")
+plt.grid(True)
+
+plt.tight_layout()
+plt.show()
